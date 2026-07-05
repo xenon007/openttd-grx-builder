@@ -1,0 +1,6 @@
+/dist
+/.env
+/.idea
+BLOG*md
+# The local makefile should be ignored:
+Makefile.local

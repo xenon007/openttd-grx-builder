@@ -1,0 +1,10 @@
+services:
+  plugin-build:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      SRC_REPO: ${SRC_REPO}
+    volumes:
+      - ./dist:/work/dist
+    command: []

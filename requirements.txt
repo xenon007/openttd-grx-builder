@@ -1,0 +1,4 @@
+Chameleon==4.6.0
+Markdown==3.10.2
+pillow==12.3.0
+tomlkit==0.15.0

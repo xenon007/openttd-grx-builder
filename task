@@ -1,0 +1,37 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -lt 1 ]; then
+  echo "usage: task <make-target|commit|release|release-file> [args...]" >&2
+  exit 1
+fi
+
+case "$1" in
+  commit)
+    if [ "$#" -lt 2 ]; then
+      echo "usage: task commit <commit-msg>" >&2
+      exit 1
+    fi
+    shift
+    exec make commit COMMIT_MSG="$1"
+    ;;
+  release)
+    if [ "$#" -lt 2 ]; then
+      echo "usage: task release <release-desc>" >&2
+      exit 1
+    fi
+    shift
+    exec make release RELEASE_DESC="$1"
+    ;;
+  release-file)
+    if [ "$#" -lt 2 ]; then
+      echo "usage: task release-file <release-desc-file>" >&2
+      exit 1
+    fi
+    shift
+    exec make release-file RELEASE_DESC_FILE="$1"
+    ;;
+  *)
+    exec make "$@"
+    ;;
+esac
